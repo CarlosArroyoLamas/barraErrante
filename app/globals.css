@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4ede0;
+  --ink: #0a0a0a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Archivo', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* watermark — the big logo behind the wordmark */
+.watermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+.watermark .mark { color: var(--ink); display: block; }
+.watermark .mark svg { display: block; width: min(78vh, 64vw); max-height: 90vh; height: auto; }
+
+/* wordmark wrap stacks above the watermark */
+.wordmark-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wordmark { color: var(--ink); display: block; }
+.wordmark svg { display: block; width: min(86vw, 1500px); height: auto; }
+.wordmark .l {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* próximamente tagline pinned to the bottom */
+.proximamente-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 9vh;
+  transform: translateX(-50%);
+  width: min(36vw, 480px);
+  opacity: 0;
+  z-index: 2;
+  color: var(--ink);
+}
+.proximamente-wrap svg { display: block; width: 100%; height: auto; }

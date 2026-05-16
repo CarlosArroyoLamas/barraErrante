@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;1,400;1,500&family=Archivo:wght@300;500;800&display=swap" rel="stylesheet" />
+<title>barra errante — intro animation directions</title>
+<style>
+:root { --paper: #f4ede0; --ink: #0a0a0a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: 'Archivo', sans-serif; }
+body { min-height: 100vh; padding: 64px 48px 96px; }
+header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 16px; margin-bottom: 56px; }
+header h1 { margin: 0; font-weight: 800; letter-spacing: -0.02em; font-size: 22px; text-transform: uppercase; }
+header .meta { font-family: 'Cormorant', serif; font-style: italic; font-size: 16px; opacity: 0.7; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.card { display: block; border: 1px solid var(--ink); padding: 28px 24px 24px; text-decoration: none; color: inherit; background: var(--paper); transition: transform 220ms ease, box-shadow 220ms ease; }
+.card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.card .num { font-family: 'Cormorant', serif; font-style: italic; font-size: 14px; opacity: 0.6; margin-bottom: 4px; }
+.card h2 { margin: 0 0 12px; font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+.card p { margin: 0; font-size: 14px; line-height: 1.45; opacity: 0.78; }
+.card .tag { display: inline-block; margin-top: 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 10px; }
+footer { margin-top: 80px; font-family: 'Cormorant', serif; font-style: italic; font-size: 15px; opacity: 0.7; max-width: 760px; }
+</style>
+</head>
+<body>
+<header>
+<h1>barra errante / intro animation directions</h1>
+<span class="meta">5 directions · real-asset prototypes</span>
+</header>
+<div class="grid">
+<a class="card" href="01-sketched.html">
+  <div class="num">i.</div>
+  <h2>Sketched into existence</h2>
+  <p>The composition reveals top-to-bottom like ink seeping into paper. Wordmark lands with bold-cluster beats.</p>
+  <span class="tag">clip-path wipe · stagger</span>
+</a>
+<a class="card" href="02-walker.html">
+  <div class="num">ii.</div>
+  <h2>The wanderer walks in</h2>
+  <p>The cartouche stamps onto the page first. Then the figure walks into the frame from off-canvas left, with a slight vertical bob, settles in. Wordmark caption rises.</p>
+  <span class="tag">narrative · masked-region animation</span>
+</a>
+<a class="card" href="03-ink-bleed.html">
+  <div class="num">iii.</div>
+  <h2>Ink bleed</h2>
+  <p>On textured paper, an ink drop blooms outward. The composition resolves through blur into focus as the bleed expands.</p>
+  <span class="tag">mask reveal · texture</span>
+</a>
+<a class="card" href="04-typographic.html">
+  <div class="num">iv.</div>
+  <h2>Typographic theater &middot; 4 variants</h2>
+  <p>Huge wordmark with bold-cluster beats. Four different treatments for the logo placement: watermark backdrop, centered between lines, stamp finale, or stacked brand layout.</p>
+  <span class="tag">editorial · type-led · 4 variants</span>
+</a>
+<a class="card" href="05-curtain.html">
+  <div class="num">v.</div>
+  <h2>Curtain &rarr; marquee</h2>
+  <p>A black curtain holds the manifesto line. It wipes off; the composition is already pinned behind it. Marquee chrome resolves.</p>
+  <span class="tag">cinematic · wipe</span>
+</a>
+</div>
+<footer>
+Each prototype is standalone HTML with GSAP from CDN. The mark is inlined as a single &lt;path&gt; element (preserving potrace's compound-path rendering); per-region animation effects use SVG masks/clipPaths. The wordmark is split per letter for the typographic-theater bold-cluster beats. Re-run <code>node tools/build-prototypes.mjs</code> after editing the source assets or this generator.
+</footer>
+</body>
+</html>
