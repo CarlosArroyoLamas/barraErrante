@@ -15,6 +15,8 @@ html, body {
   color: var(--ink);
   font-family: 'Archivo', system-ui, sans-serif;
   overflow: hidden;
+  /* kill accidental double-tap zoom on the intro animation, keep pinch-zoom for accessibility */
+  touch-action: manipulation;
 }
 
 .stage {
